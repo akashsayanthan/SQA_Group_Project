@@ -45,6 +45,9 @@ public:
     /** @return the credit balance as a number. */
     double getCredit() const { return credit; }
 
+    /** Replaces the credit balance. */
+    void setCredit(double c) { credit = c; }
+
     /**
      * Formats the credit balance as it appears in the accounts and
      * transaction files: exactly 9 characters, two decimal places,

@@ -1,0 +1,6 @@
+login
+admin01
+create
+buyer2
+BS
+logout

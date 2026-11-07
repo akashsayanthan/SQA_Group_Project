@@ -1,7 +1,7 @@
 login
 admin01
 refund
-moneyman
+richuser
 admin01
 999999999.99
 logout

@@ -4,72 +4,68 @@
 #include "User.h"
 #include "Game.h"
 #include <map>
-#include <vector>
+#include <set>
 #include <string>
+#include <utility>
+#include <vector>
 
 /**
  * The main controller for the games distribution system.
  *
- * Reads transaction codes from standard input one at a time, dispatches
- * each to its handler, and keeps a session-scoped transaction log that is
- * written to a file on logout.
+ * Reads one transaction per line from standard input, dispatches it to a
+ * handler, and keeps a session log that is written to a file on logout.
  *
- * Implemented in full: login, logout, create, delete.
- * Stubbed (prints "not yet implemented"): sell, buy, refund, addcredit.
- *
- * Only one user may be logged in at a time. Logging in loads the accounts
- * file; logging out writes the transaction log and clears the session.
+ * Only one user may be logged in at a time. Login loads the accounts, games,
+ * and collection files. Logout writes the session log and clears all state.
  */
 class DistributionSystem {
 private:
-    // --- Session state ---
-    User* currentUser;                          // Logged-in user, or nullptr when logged out
-    std::map<std::string, User> users;          // Accounts loaded at login, keyed by username
-    std::map<std::string, Game> games;          // Games, keyed by title (not populated yet)
-    std::vector<std::string> transactionLog;    // Records for the current session, in order
+    // --- Session state (cleared on logout) ---
+    User* currentUser;                              // Logged-in user, or nullptr
+    std::map<std::string, User> users;              // Accounts, keyed by username
+    std::map<std::string, Game> games;              // Games, keyed by title
+    std::set<std::pair<std::string, std::string>> owned;  // (title, username) pairs
+    std::set<std::string> newGames;                 // Titles listed this session
+    std::set<std::string> deletedUsers;             // Usernames deleted this session
+    std::map<std::string, double> creditAdded;      // Credit added per user this session
+    std::vector<std::string> transactionLog;        // Log lines for this session
 
-    // --- File paths supplied on the command line ---
-    std::string accountsFile;                   // Accounts input file
-    std::string gamesFile;                      // Games input file (not read yet)
-    std::string collectionFile;                 // Collection input file (not read yet)
-    std::string transactionFile;                // Output file for the transaction log
+    // --- File paths from the command line ---
+    std::string accountsFile;
+    std::string gamesFile;
+    std::string collectionFile;
+    std::string transactionFile;
 
-    /** Loads every account from accountsFile into the users map. */
+    // --- File and state helpers ---
+    bool readLine(std::string& out);
     void readAccountsFile();
-
-    /** Loads games from gamesFile into the games map. Currently a placeholder. */
     void readGamesFile();
-
-    /** Overwrites transactionFile with the lines in transactionLog. */
+    void readCollectionFile();
     void writeTransactionFile();
+    void clearSession();
 
-    // --- Transaction handlers (one per transaction code) ---
-    void processLogin();        // "login"     - start a session
-    void processLogout();       // "logout"    - end a session and save the log
-    void processCreate();       // "create"    - add a user (admin only)
-    void processDelete();       // "delete"    - remove a user (admin only)
-    void processSell();         // "sell"      - not yet implemented
-    void processBuy();          // "buy"       - not yet implemented
-    void processRefund();       // "refund"    - not yet implemented
-    void processAddCredit();    // "addcredit" - not yet implemented
+    // --- Transaction handlers ---
+    void processLogin();
+    void processLogout();
+    void processCreate();
+    void processDelete();
+    void processSell();
+    void processBuy();
+    void processRefund();
+    void processAddCredit();
 
 public:
     /**
-     * Stores the file paths used by the system. Does not open any files;
-     * files are read when they are needed.
-     * @param accounts     path to the accounts file
-     * @param games        path to the games file
-     * @param collection   path to the game collection file
-     * @param transaction  path where the transaction log is written on logout
+     * Stores the file paths. Opens no files.
+     * @param accounts     accounts input file
+     * @param games        games input file
+     * @param collection   game collection input file
+     * @param transaction  output file for the session log (written on logout)
      */
     DistributionSystem(const std::string& accounts, const std::string& games,
-                      const std::string& collection, const std::string& transaction);
+                       const std::string& collection, const std::string& transaction);
 
-    /**
-     * Runs the main loop: reads one transaction code at a time from
-     * standard input until end of input, dispatching each to its handler.
-     * Unknown codes print an error.
-     */
+    /** Runs the main loop until standard input ends. */
     void run();
 };
 
