@@ -1,0 +1,9 @@
+admin           AA 001000.00
+fulluser        FS 000588.50
+buyuser         BS 000510.00
+richuser        FS 999000.00
+abcdefghijklmno FS 000180.00
+shopper         BS 000000.00
+nomad           FS 000000.00
+weekend         FS 000005.00
+END                         

@@ -1,0 +1,4 @@
+ERROR: constraint violated (new user name already exists): 01 nomad           BS 000000.00
+ERROR: constraint violated (buyer or seller does not exist): 04 Stardew Valley             selluser        abcdefghijklmno 015.00
+ERROR: constraint violated (buyer or seller does not exist): 05 buyuser         selluser        000002.00
+Processed 12 transaction lines with 3 constraint failure(s).

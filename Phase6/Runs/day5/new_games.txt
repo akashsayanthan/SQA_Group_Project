@@ -1,0 +1,5 @@
+Hades                      fulluser        025.00
+Rich Game                  richuser        600.00
+Lost Relic                 fulluser        012.50
+Hades Deluxe               fulluser        030.00
+END                                              

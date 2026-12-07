@@ -1,0 +1,6 @@
+Stardew Valley             selluser        015.00
+Hades                      fulluser        025.00
+Pricey Game                selluser        999.99
+Rich Game                  richuser        600.00
+Lost Relic                 fulluser        012.50
+END                                              

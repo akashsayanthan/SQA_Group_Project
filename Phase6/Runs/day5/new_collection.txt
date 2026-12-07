@@ -1,0 +1,7 @@
+Hades                      buyuser        
+Portal 2                   fulluser       
+Stardew Valley             fulluser       
+Stardew Valley             buyuser        
+Lost Relic                 newbie         
+Hades Deluxe               abcdefghijklmno
+END                                       

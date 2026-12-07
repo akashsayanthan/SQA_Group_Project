@@ -1,0 +1,12 @@
+01 nomad           FS 000000.00
+00                    000000.00
+01 nomad           BS 000000.00
+00                    000000.00
+02 selluser        SS 000529.00
+00                    000000.00
+04 Stardew Valley             selluser        abcdefghijklmno 015.00
+00                    000000.00
+05 buyuser         selluser        000002.00
+00                    000000.00
+06 abcdefghijklmno FS 000010.00
+00                    000000.00
